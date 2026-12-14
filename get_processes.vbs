@@ -13,19 +13,19 @@ WScript.Echo string(80, "-")
 
 For Each process In processes
 
-	' Reset hash for every process
-	hash = "unavailable"
+        ' Reset hash for every process
+        hash = "unavailable"
 
-	Wscript.Echo "Name: " & process.Name
-	Wscript.Echo "PID: " & process.ProcessId
-	Wscript.Echo "Parent PID: " & process.ParentProcessId
-	Wscript.Echo "Executable: " & process.ExecutablePath
+        Wscript.Echo "Name: " & process.Name
+        Wscript.Echo "PID: " & process.ProcessId
+        Wscript.Echo "Parent PID: " & process.ParentProcessId
+        Wscript.Echo "Executable: " & process.ExecutablePath
 
-	Wscript.Echo String(80, "-")
-	
-	' return sha256 file hashes
+        Wscript.Echo String(80, "-")
 
-	' Check whether the executable path exists
+        ' return sha256 file hashes
+
+        ' Check whether the executable path exists
         If Not IsNull(process.ExecutablePath) Then
 
                 If process.ExecutablePath <> "" Then
@@ -53,5 +53,5 @@ For Each process In processes
 
         ' Display hash
         WScript.Echo "SHA-256: " & hash
-        WScript.Echo String(80, "-")	
+        WScript.Echo String(80, "-")
 Next
