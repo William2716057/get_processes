@@ -13,6 +13,9 @@ WScript.Echo string(80, "-")
 
 For Each process In processes
 
+	' Reset hash for every process
+	hash = "unavailable"
+
 	Wscript.Echo "Name: " & process.Name
 	Wscript.Echo "PID: " & process.ProcessId
 	Wscript.Echo "Parent PID: " & process.ParentProcessId
@@ -22,33 +25,35 @@ For Each process In processes
 	
 	' return sha256 file hashes
 
-	' Initialise hash variable
-	If Not IsNull(process.ExecutablePath) Then
+	' to here
 
-		If process.ExecutablePath <> "" Then
+	' Check whether the executable path exists
+        If Not IsNull(process.ExecutablePath) Then
 
-			' Calculate SHA-256 using PowerShell
-			command = "powershell.exe -NoProfile -NonInteractive -Command " & _
-				"""try { (Get-FileHash -LiteralPath '" & _
-				Replace(process.ExecutablePath, "'", "''") & _
-				"' -Algorithm SHA256 -ErrorAction Stop).Hash } " & _
-				"catch {'Unavailable' }"""
+                If process.ExecutablePath <> "" Then
 
-			' Execute Powershell command
-			Set result = shell.Exec(command)
+                        ' Build PowerShell command
+                        command = "powershell.exe -NoProfile -NonInteractive -Command " & _
+                                """try { (Get-FileHash -LiteralPath '" & _
+                                Replace(process.ExecutablePath, "'", "''") & _
+                                "' -Algorithm SHA256 -ErrorAction Stop).Hash } " & _
+                                "catch {'Unavailable' }"""
 
-			' Capture hash output
-			hash = Trim(result.StdOut.ReadAll())
+                        ' Execute PowerShell
+                        Set result = shell.Exec(command)
 
-			' Check for empty output
-			If hash = "" Then
-				hash = "unavailable"
-			End If
-		End If
-	End If
+                        ' Read hash output
+                        hash = Trim(result.StdOut.ReadAll())
 
-	' Display hash
-	WScript.Echo "SHA-256: " & hash
-	WScript.Echo String(80, "-")
-	
+                        ' Handle empty output
+                        If hash = "" Then
+                                hash = "Unavailable"
+                        End If
+
+                End If
+        End If
+
+        ' Display hash
+        WScript.Echo "SHA-256: " & hash
+        WScript.Echo String(80, "-")	
 Next
