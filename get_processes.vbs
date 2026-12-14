@@ -25,8 +25,6 @@ For Each process In processes
 	
 	' return sha256 file hashes
 
-	' to here
-
 	' Check whether the executable path exists
         If Not IsNull(process.ExecutablePath) Then
 
